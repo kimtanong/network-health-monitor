@@ -1,2 +1,6 @@
 __pycache__/
 *.py[cod]
+health.sqlite3*
+dashboard.html
+dashboard.html.tmp
+services.json
