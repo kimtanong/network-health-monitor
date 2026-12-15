@@ -4,6 +4,14 @@
 
 Lightweight, dependency-free HTTP(S) availability checks for services you operate or have permission to monitor. Designed for small self-hosted environments, with bounded sampling, explicit endpoints, standard certificate validation, no redirect following and JSON summaries.
 
+## Install from PyPI
+
+```sh
+python -m pip install network-health-monitor
+```
+
+[Public PyPI distribution](https://pypi.org/project/network-health-monitor/) · Initial published version: 0.3.0.
+
 ## Install from source
 
 From a cloned repository, preferably in a virtual environment:
@@ -14,7 +22,7 @@ network-health-check https://example.com/ --count 3 --interval 5
 network-health-dashboard services.json --rounds 1
 ```
 
-Versioned wheels and source archives are available via [GitHub Releases](https://github.com/kimtanong/network-health-monitor/releases) after successful package checks. PyPI publication is pending.
+Versioned wheels and source archives are available via [GitHub Releases](https://github.com/kimtanong/network-health-monitor/releases) after successful package checks.
 
 ## Run
 
