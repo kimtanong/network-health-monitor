@@ -17,7 +17,7 @@ Replace the example with your authorized service. Checks use HEAD; endpoints tha
 
 Exit 0 if every sample is healthy, 1 otherwise, 2 for invalid arguments. This is a CLI for trusted local operators, not a hosted API for untrusted URLs. It does not discover hosts, scan address ranges or measure ICMP latency.
 
-## Multi-service local dashboard (development version)
+## Multi-service local dashboard
 
 The dashboard adds SQLite history, successful-check percentage, median successful latency, and observed failure/recovery groups. It generates an automatically refreshed static HTML file without JavaScript, a server API or dependencies.
 
@@ -28,6 +28,10 @@ python dashboard.py services.json --rounds 10 --interval 60
 ```
 
 Open dashboard.html in a browser. It refreshes while the local command runs; for an optional local-only server use a dedicated directory containing only the generated report. Do not serve the repository, database or configuration publicly. The config and output paths must be distinct. Service labels and historical status data may be sensitive; keep files private. A sample is not continuous uptime; failure groups only reflect observations within the latest 60 checks. SQLite retains up to 1,000 observations per service label; old labels persist until the operator removes their local database. No authentication, alerting or external telemetry is included. This is a trusted local operator tool, not a multi-tenant web service.
+
+## Tutorial
+
+[Why successful HTTP checks are not the same as uptime](docs/http-checks-versus-uptime.md) — a reproducible local exercise using synthetic observations.
 
 ## Contribute
 

@@ -1,3 +1,15 @@
+# v0.2.0 — Local dashboard preview
+
+- Multi-service HTTP HEAD monitoring with local SQLite history.
+- Automatically refreshed static HTML report, success percentages and median successful latency.
+- Bounded per-service observation history and observed failure/recovery groups.
+- Local fixture and dashboard tests.
+- Reproducible tutorial explaining sampled success versus continuous uptime.
+
+Preview for trusted local operators. No authentication or production uptime guarantee. Keep reports and configuration private.
+
+---
+
 # v0.1.0 — Initial preview
 
 Bounded HTTP HEAD checks, latency summaries, JSON output, and local HTTP server test fixtures.
