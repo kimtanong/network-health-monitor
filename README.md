@@ -1,5 +1,7 @@
 # Network Health Monitor
 
+[![Tests](https://github.com/kimtanong/network-health-monitor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/kimtanong/network-health-monitor/actions/workflows/tests.yml)
+
 Lightweight, dependency-free HTTP(S) availability checks for services you operate or have permission to monitor. Designed for small self-hosted environments, with bounded sampling, explicit endpoints, standard certificate validation, no redirect following and JSON summaries.
 
 ## Run
