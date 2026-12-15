@@ -1,0 +1,38 @@
+name: Package verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -v
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Verify installed wheel outside source checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/package-test"
+          venv="$RUNNER_TEMP/package-test"
+          "$venv/bin/python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$venv/bin/network-health-check" --help
+          "$venv/bin/network-health-dashboard" --help
+          "$venv/bin/python" -c 'from network_health_monitor import summarize; assert summarize([])["checks"] == 0; from network_health_monitor.dashboard import initialize; import sqlite3; initialize(sqlite3.connect(":memory:"))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error

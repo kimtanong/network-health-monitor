@@ -1,3 +1,11 @@
+# v0.3.0 — Installable package preview
+
+- Installable command-line entry points and importable core functions.
+- Build, distribution metadata and installed-wheel verification.
+- Trusted Publisher workflow with registration gate; PyPI publication pending.
+
+---
+
 # v0.2.0 — Local dashboard preview
 
 - Multi-service HTTP HEAD monitoring with local SQLite history.

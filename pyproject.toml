@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-health-monitor"
+dynamic = ["version"]
+description = "Bounded HTTP availability checks and local SQLite dashboard."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{name = "Kim Angelo Tanong"}]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Utilities"]
+
+[project.urls]
+Homepage = "https://github.com/kimtanong/network-health-monitor"
+Issues = "https://github.com/kimtanong/network-health-monitor/issues"
+
+[project.scripts]
+network-health-check = "network_health_monitor.monitor:main"
+network-health-dashboard = "network_health_monitor.dashboard:main"
+
+[tool.setuptools]
+packages = ["network_health_monitor"]
+
+[tool.setuptools.dynamic]
+version = {file = ["VERSION"]}
