@@ -1,5 +1,7 @@
 # Network Health Monitor
 
+[![PyPI version](https://img.shields.io/pypi/v/network-health-monitor)](https://pypi.org/project/network-health-monitor/) [![Package checks](https://github.com/kimtanong/network-health-monitor/actions/workflows/package.yml/badge.svg?branch=main)](https://github.com/kimtanong/network-health-monitor/actions/workflows/package.yml)
+
 [![Tests](https://github.com/kimtanong/network-health-monitor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/kimtanong/network-health-monitor/actions/workflows/tests.yml)
 
 Lightweight, dependency-free HTTP(S) availability checks for services you operate or have permission to monitor. Designed for small self-hosted environments, with bounded sampling, explicit endpoints, standard certificate validation, no redirect following and JSON summaries.
@@ -11,6 +13,24 @@ python -m pip install network-health-monitor
 ```
 
 [Public PyPI distribution](https://pypi.org/project/network-health-monitor/) · Initial published version: 0.3.0.
+
+## Try it in a minute
+
+For a local-only trial, start a temporary HTTP server in a new empty directory:
+
+```sh
+mkdir -p monitor-demo
+cd monitor-demo
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+In another terminal with the package installed:
+
+```sh
+network-health-check http://127.0.0.1:8765/ --count 1
+```
+
+Stop the server with Ctrl+C afterward. Use only endpoints you operate or have permission to monitor.
 
 ## Install from source
 
